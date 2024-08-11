@@ -16,7 +16,7 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
         m->input |= INPUT_FIRST_PERSON;
     // else
     } else {
-        gCameraMovementFlags:Remove(CamMove.C_UP_MODE)
+        // gCameraMovementFlags:Remove(CamMove.C_UP_MODE)
         gCameraMovementFlags &= ~CAM_MOVE_C_UP_MODE;
     } // end
 } // end
