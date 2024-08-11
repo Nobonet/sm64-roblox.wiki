@@ -18,4 +18,4 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
 
 # Content
 - **Surface Classes**
-  - Learn how to use the provided SurfaceClasses [here](https://github.com/Nobonet/sm64-roblox/wiki#surface-classes).
+  - Learn how to use the provided SurfaceClasses [here](https://github.com/Nobonet/sm64-roblox/wiki/Surface-Classes).
