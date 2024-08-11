@@ -7,13 +7,19 @@
 ```c
 // Example code snippet from n64decomp, triggering FIRST_PERSON
 // https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/mario.c#L1385
+
+// if gCameraMovementFlags:Has(CamMove.C_UP_MODE) then
 if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
+    // if m.Action:Has(ActionFlags.ALLOW_FIRST_PERSON) then
     if (m->action & ACT_FLAG_ALLOW_FIRST_PERSON) {
+        // m.Input:Add(InputFlags.FIRST_PERSON)
         m->input |= INPUT_FIRST_PERSON;
+    // else
     } else {
+        gCameraMovementFlags:Remove(CamMove.C_UP_MODE)
         gCameraMovementFlags &= ~CAM_MOVE_C_UP_MODE;
-    }
-}
+    } // end
+} // end
 ```
 
 # Content
