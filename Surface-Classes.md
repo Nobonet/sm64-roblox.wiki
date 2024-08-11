@@ -7,7 +7,7 @@ This page lets you know how to define some surface classes for [BaseParts](https
 TODO
 
 ## Surface planes
-Surface planes only act when Mario's under the height of where the raycast hit them [(example)](https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/mario.c#L1361). They also cannot be overriden by floor/ceil detection, and extend downwards semi-infinitely.
+Surface planes only act when Mario's under a certain height of where the raycast hit them [(example)](https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/mario.c#L1361). They also cannot be overriden by floor/ceil detection, and extend downwards semi-infinitely.
 
 You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/classes/BasePart#CanCollide) set to [false](https://create.roblox.com/docs/luau/booleans) for these planes.
 - **Poison/toxic gas cloud plane**
