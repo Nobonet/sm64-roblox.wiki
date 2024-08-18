@@ -1,0 +1,50 @@
+# What's this for?
+The [interaction module](https://github.com/Nobonet/sm64-roblox/blob/main/client/Game/Interaction.lua) (located at SM64.Client.Game.Interaction) provides some quick ways to affect Mario in certain ways, such as Knockback & damage.
+
+# Usage samples
+
+## First thing first
+  - These can only be ran on the Client-side (via **LocalScript** or a **Script with the [RunContext](https://devforum.roblox.com/t/live-script-runcontext/1938784) set to Client**).
+  - You need to provide Mario's data table. You can quickly access it via `shared.LocalMario`.
+
+## InteractDamage(m: Mario, point: Vector3, damage: number): boolean
+Applies damage to Mario and sets him in a knockback state, depending on the amount of damage. Returns a boolean indicating whether or not it succeeded.
+  - **m**: Mario's data table
+  - **point**: A point in the world where Mario received the damage, in SM64 units (If it's not in SM64 units, do `Util.ToSM64(point)`)
+  - **damage**: The amount of damage to inflict Mario (Defaults to 0)
+```lua
+-- InteractDamage example
+local position = Util.ToSM64(somePart.Position)
+if Interaction.InteractDamage(shared.LocalMario, position, 4) then
+    print("Inflicted damage upon Mario")
+else
+    print("Mario is invulnerable, damage failed")
+end
+```
+
+## InteractFlame(m: Mario): boolean
+Sets Mario on the Burning-while-running-and-stuff action. Returns a boolean indicating whether or not it succeeded.
+  - **m**: Mario's data table
+```lua
+-- InteractFlame example
+if Interaction.InteractFlame(shared.LocalMario) then
+    print("mario is BURNING!!!!!")
+else
+    print("Mario is invulnerable, failed to set him on fire. Would've been Funny and cool and awesome if it did set him on fire ... Try again some other time .")
+end
+```
+
+## InteractKoopaShell(m: Mario, point: Vector3): boolean
+Sets Mario on the Riding shell action. Returns a boolean indicating whether or not it succeeded.
+ - **m**: Mario's data table
+  - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell (If it's not in SM64 units, do `Util.ToSM64(point)`)
+```lua
+-- InteractKoopaShell example
+local shell: BasePart = script.Parent
+
+if Interaction.InteractKoopaShell(shared.LocalMario, Util.ToSM64(shell.Position)) then
+    print("YOU GO MARIO!!")
+else
+    print("Not yet fit for skating sorry")
+end
+```
