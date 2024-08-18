@@ -37,7 +37,7 @@ end
 ## InteractKoopaShell(m: Mario, point: Vector3): boolean
 Sets Mario on the Riding shell action. Returns a boolean indicating whether or not it succeeded.
  - **m**: Mario's data table
-  - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell (If it's not in SM64 units, do `Util.ToSM64(point)`)
+  - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell more appropiately (If it's not in SM64 units, do `Util.ToSM64(point)`)
 ```lua
 -- InteractKoopaShell example
 local shell: BasePart = script.Parent
