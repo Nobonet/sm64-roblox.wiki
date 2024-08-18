@@ -25,3 +25,5 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
 # Content
 - **Surface Classes**
   - Learn how to use the provided SurfaceClasses [here](https://github.com/Nobonet/sm64-roblox/wiki/Surface-Classes).
+- **Interaction Module**
+  - To learn how to quickly apply effects to Mario, such as Damage and Knockback (likely from your entity objects as the source) [here](https://github.com/Nobonet/sm64-roblox/wiki/Interaction-Module).
