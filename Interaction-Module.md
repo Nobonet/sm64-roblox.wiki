@@ -59,6 +59,7 @@ Makes Mario pick up an ability cap. Returns a boolean indicating whether or not 
    - `0x04` MarioFlags.METAL_CAP
    - `0x08` MarioFlags.WING_CAP
 ```luau
+-- InteractCap example
 local Mario = shared.LocalMario
 local MarioFlags = Mario.Enums.MarioFlags
 
