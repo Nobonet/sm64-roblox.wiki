@@ -13,7 +13,7 @@ Applies damage to Mario and sets him in a knockback state, depending on the amou
   - **m**: Mario's data table
   - **point**: A point in the world where Mario received the damage, in SM64 units (If it's not in SM64 units, do `Util.ToSM64(point)`)
   - **damage**: The amount of damage to inflict Mario (Defaults to 0)
-```lua
+```luau
 -- InteractDamage example
 local position = Util.ToSM64(somePart.Position)
 if Interaction.InteractDamage(shared.LocalMario, position, 4) then
@@ -26,7 +26,7 @@ end
 ## InteractFlame(m: Mario): boolean
 Sets Mario on the Burning-while-running-and-stuff action. Returns a boolean indicating whether or not it succeeded.
   - **m**: Mario's data table
-```lua
+```luau
 -- InteractFlame example
 if Interaction.InteractFlame(shared.LocalMario) then
     print("mario is BURNING!!!!!")
@@ -38,8 +38,8 @@ end
 ## InteractKoopaShell(m: Mario, point: Vector3): boolean
 Sets Mario on the Riding shell action. Returns a boolean indicating whether or not it succeeded.
  - **m**: Mario's data table
-  - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell more appropiately (If it's not in SM64 units, do `Util.ToSM64(point)`)
-```lua
+ - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell more appropiately (If it's not in SM64 units, do `Util.ToSM64(point)`)
+```luau
 -- InteractKoopaShell example
 local shell: BasePart = script.Parent
 
@@ -47,5 +47,24 @@ if Interaction.InteractKoopaShell(shared.LocalMario, Util.ToSM64(shell.Position)
     print("YOU GO MARIO!!")
 else
     print("Not yet fit for skating sorry")
+end
+```
+
+## InteractCap(m: Mario, capFlag: number): boolean
+Makes Mario pick up an ability cap. Returns a boolean indicating whether or not it succeeded.
+ - **m**: Mario's data table
+ - **capFlag**: The number flag to apply on Mario, it accepts these values below:
+   - `0x1` MarioFlags.NORMAL_CAP
+   - `0x2` MarioFlags.VANISH_CAP
+   - `0x4` MarioFlags.METAL_CAP
+   - `0x8` MarioFlags.WING_CAP
+```luau
+local Mario = shared.LocalMario
+local MarioFlags = Mario.Enums.MarioFlags
+
+if Interaction.InteractCap(Mario, MarioFlags.WING_CAP) then
+    print("https://www.youtube.com/watch?v=I3SzwS2Coas")
+else
+    print("Failed to pick up wing cap")
 end
 ```
