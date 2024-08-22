@@ -54,10 +54,10 @@ end
 Makes Mario pick up an ability cap. Returns a boolean indicating whether or not it succeeded.
  - **m**: Mario's data table
  - **capFlag**: The number flag to apply on Mario, it accepts these values below:
-   - `0x1` MarioFlags.NORMAL_CAP
-   - `0x2` MarioFlags.VANISH_CAP
-   - `0x4` MarioFlags.METAL_CAP
-   - `0x8` MarioFlags.WING_CAP
+   - `0x01` MarioFlags.NORMAL_CAP
+   - `0x02` MarioFlags.VANISH_CAP
+   - `0x04` MarioFlags.METAL_CAP
+   - `0x08` MarioFlags.WING_CAP
 ```luau
 local Mario = shared.LocalMario
 local MarioFlags = Mario.Enums.MarioFlags
