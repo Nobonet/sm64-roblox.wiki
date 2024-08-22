@@ -12,6 +12,27 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
   - ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
   - ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
 
+- **Burning**
+  - To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
+
+- **Vertical Wind**
+  - Currently only accessible via FloorSurfaceClass attribute (VERTICAL_WIND)
+  - Mario only gets vertical propulsion from under a certain point of the world. `offsetY = m.Position.Y - -1500.0`, `-3000.0 < offsetY and offsetY < 2000.0`
+  - This class has a death barrier check. (Must be handled manually)
+
+## Wall surface classes
+The attribute "WallSurfaceClass" takes the top-most priority.
+
+- **Burning**
+  - To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
+
+## Ceiling surface classes
+The attribute "CeilSurfaceClass" takes the top-most priority.
+
+- **Hangable**
+  - To define a Hangable ceiling (or also called monkey bars), it should either have a tag named "Hangable" or the part's material set to DiamondPlate.
+  - [Shoutouts to simpleflips](https://ukikipedia.net/wiki/Hangable_Ceiling_Upwarp)
+
 ## Surface planes
 Surface planes only act when Mario's under a certain height of where the raycast hit them [(example)](https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/mario.c#L1361). They also cannot be overriden by floor/ceil detection, and extend downwards semi-infinitely.
 
