@@ -86,7 +86,8 @@ if Interaction.InteractStarOrKey(shared.LocalMario) then
     -- Like said before, you have to do it manually if you wish to save stars
 
     -- method 1: firing
-    -- it's up to you to care if cheating is frowned upon
+    -- it's up to you to care about cheaters
+    -- (you could probably just add a sanity check for reasonable touch distance i guess?)
     Server.SetStarCollected:FireServer(StarID, true)
     -- method 2: some global client-side table
     playerData.StarsCollected[StarID] = true
