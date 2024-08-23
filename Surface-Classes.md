@@ -6,47 +6,52 @@ This page lets you know how to define some surface classes for [BaseParts](https
 ## Floor surface classes
 The attribute "FloorSurfaceClass" takes the top-most priority.
 
-- **Quicksand**
-  - To define a quicksand surface it should either have a tag named "Quicksand", have "quicksand" mentioned in the instance's name (case insensitive), and define the quicksand type via an attribute named "QuicksandType".
-  - The quicksand types can be: SHALLOW_QUICKSAND, DEEP_QUICKSAND, INSTANT_QUICKSAND, QUICKSAND, DEEP_MOVING_QUICKSAND, SHALLOW_MOVING_QUICKSAND, MOVING_QUICKSAND and INSTANT_MOVING_QUICKSAND.
-  - ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
-  - ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
+### `SurfaceClass..._QUICKSAND`
+- To define a quicksand surface it should either have a tag named "Quicksand", have "quicksand" mentioned in the instance's name (case insensitive), and define the quicksand type via an attribute named "QuicksandType".
+- The quicksand types can be: 
+  - `INSTANT_QUICKSAND`, `INSTANT_MOVING_QUICKSAND`
+  - `SHALLOW_QUICKSAND`, `SHALLOW_MOVING_QUICKSAND`
+  - `DEEP_QUICKSAND`, `DEEP_MOVING_QUICKSAND`
+  - `QUICKSAND`, `MOVING_QUICKSAND`
+- if the surface is `MOVING_`, it is currently unknown how the `Force` number attribute works...
+- ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
+- ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
 
-- **Burning**
-  - To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
+### `SurfaceClass.BURNING`
+- To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
 
-- **Vertical Wind**
-  - Currently only accessible via FloorSurfaceClass attribute (VERTICAL_WIND)
-  - Mario only gets vertical propulsion from under a certain point of the world. `offsetY = m.Position.Y - -1500.0`, `-3000.0 < offsetY and offsetY < 2000.0`
-  - This class has a death barrier check. (Must be handled manually)
+### `SurfaceClass.VERTICAL_WIND`
+- Currently only accessible via FloorSurfaceClass attribute
+- Mario only gets vertical propulsion from under a certain point of the world. `offsetY = m.Position.Y - -1500.0`, `-3000.0 < offsetY and offsetY < 2000.0`
+- This class has a death barrier check. (Must be handled manually)
 
 ## Wall surface classes
 The attribute "WallSurfaceClass" takes the top-most priority.
 
-- **Burning**
-  - To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
+### `SurfaceClass.BURNING`
+- To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
 
 ## Ceiling surface classes
 The attribute "CeilSurfaceClass" takes the top-most priority.
 
-- **Hangable**
-  - To define a Hangable ceiling (or also called monkey bars), it should either have a tag named "Hangable" or the part's material set to DiamondPlate.
-  - [Shoutouts to simpleflips](https://ukikipedia.net/wiki/Hangable_Ceiling_Upwarp)
+### `SurfaceClass.HANGABLE`
+- To define a Hangable ceiling (or also called monkey bars), it should either have a tag named "Hangable" or the part's material set to DiamondPlate.
+- [Shoutouts to simpleflips](https://ukikipedia.net/wiki/Hangable_Ceiling_Upwarp)
 
 ## Surface planes
 Surface planes only act when Mario's under a certain height of where the raycast hit them [(example)](https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/mario.c#L1361). They also cannot be overriden by floor/ceil detection, and extend downwards semi-infinitely.
 
 You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/classes/BasePart#CanCollide) set to [false](https://create.roblox.com/docs/luau/booleans) for these planes.
-- **Poison/toxic gas cloud plane**
-  - These planes make Mario start taking damage over time. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "PoisonGasCloud".
-  - ![gas cloud properties](https://github.com/user-attachments/assets/822033ab-7191-419f-ad0b-3c4d82faeab7)
-  - ![poisongascloud](https://github.com/user-attachments/assets/081a8f49-2283-4d4d-b8e7-0b0a340dc967)
-- **Water planes**
-  - Standard water plane, if you don't intend on using Roblox terrain water. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "Water".
-  - ![water properties](https://github.com/user-attachments/assets/8cb714b8-45ff-4216-9db5-44f35b7d815f)
-  - ![ignore the hands](https://github.com/user-attachments/assets/7255c348-173d-4b8b-a273-d681d35dd063)
+### **Poison/toxic gas cloud plane**
+- These planes make Mario start taking damage over time. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "PoisonGasCloud".
+- ![gas cloud properties](https://github.com/user-attachments/assets/822033ab-7191-419f-ad0b-3c4d82faeab7)
+- ![poisongascloud](https://github.com/user-attachments/assets/081a8f49-2283-4d4d-b8e7-0b0a340dc967)
+### **Water planes**
+- Standard water plane, if you don't intend on using Roblox terrain water. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "Water".
+- ![water properties](https://github.com/user-attachments/assets/8cb714b8-45ff-4216-9db5-44f35b7d815f)
+- ![ignore the hands](https://github.com/user-attachments/assets/7255c348-173d-4b8b-a273-d681d35dd063)
 
 ## Special
 
-- **Squishing ceilings**
-  - You can define a part that can squish Mario (e.g. thwomps) by using the tag "SquishMario" or if the part is Unanchored.
+### **Squishing ceilings**
+- You can define a part that can squish Mario (e.g. thwomps) by using the tag "SquishMario" or if the part is Unanchored.
