@@ -69,3 +69,17 @@ else
     print("Failed to pick up wing cap")
 end
 ```
+
+## InteractStarOrKey(m: Mario): boolean
+Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whether or not it succeeded.
+**NOTE:** Does nothing for saving which stars were collected, you have to do this on your own!
+ - **m**: Mario's data table
+```luau
+-- InteractStarOrKeyexample
+
+if Interaction.InteractStarOrKey(shared.LocalMario) then
+    print("congraudlations you got new stare")
+else
+    print("Can't do that right now buddy.")
+end
+```
