@@ -58,3 +58,8 @@ You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/
 
 ### **Squishing ceilings**
 - You can define a part that can squish Mario (e.g. thwomps) by using the tag "SquishMario" or if the part is Unanchored.
+
+### **Collision Ignores**
+- The tags `CollIgnoreWall, CollIgnoreFloor, CollIgnoreCeil` make certain collision checks get ignored.
+- **Example**: You can use this for staircases which if you have intention for these to allow BLJs, using `CollIgnoreWall`
+- If you use CollIgnoreFloor, it may cause an exposed ceiling. (Intentional feature)
