@@ -72,6 +72,7 @@ end
 
 ## InteractStarOrKey(m: Mario): boolean
 Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whether or not it succeeded.
+
 **NOTE:** Does nothing for saving which stars were collected, you have to do this on your own!
  - **m**: Mario's data table
 ```luau
