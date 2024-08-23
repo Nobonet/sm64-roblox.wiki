@@ -9,11 +9,11 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
 ### `SurfaceClass..._QUICKSAND`
 - To define a quicksand surface it should either have a tag named "Quicksand", have "quicksand" mentioned in the instance's name (case insensitive), and define the quicksand type via an attribute named "QuicksandType".
 - The quicksand types can be: 
-  - `INSTANT_QUICKSAND`, `INSTANT_MOVING_QUICKSAND`
-  - `SHALLOW_QUICKSAND`, `SHALLOW_MOVING_QUICKSAND`
-  - `DEEP_QUICKSAND`, `DEEP_MOVING_QUICKSAND`
-  - `QUICKSAND`, `MOVING_QUICKSAND`
-- if the surface is `MOVING_`, it is currently unknown how the `Force` number attribute works...
+  - `INSTANT_QUICKSAND`, `INSTANT_MOVING_QUICKSAND` (lethal, instant)
+  - `SHALLOW_QUICKSAND`, `SHALLOW_MOVING_QUICKSAND` (depth of 10 units, 25 units if moving)
+  - `DEEP_QUICKSAND`, `DEEP_MOVING_QUICKSAND` (lethal, slow, depth of 160 units)
+  - `QUICKSAND`, `MOVING_QUICKSAND` (depth of 60 units)
+- if the surface is of `MOVING` type, it is currently unknown how the `Force` number attribute works... [(see function in C)](https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L172)
 - ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
 - ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
 
