@@ -78,10 +78,18 @@ Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whethe
 **NOTE:** Does nothing for saving which stars were collected, you have to do this on your own!
  - **m**: Mario's data table
 ```luau
--- InteractStarOrKeyexample
+-- InteractStarOrKey example
 
 if Interaction.InteractStarOrKey(shared.LocalMario) then
     print("congraudlations you got new stare")
+
+    -- Like said before, you have to do it manually if you wish to save stars
+
+    -- method 1: firing
+    -- it's up to you to care if cheating is frowned upon
+    Server.SetStarCollected:FireServer(StarID, true)
+    -- method 2: some global client-side table
+    playerData.StarsCollected[StarID] = true
 else
     print("Can't do that right now buddy.")
 end
