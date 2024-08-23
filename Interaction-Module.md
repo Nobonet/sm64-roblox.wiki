@@ -1,6 +1,8 @@
 # What's this for?
 The [interaction module](https://github.com/Nobonet/sm64-roblox/blob/main/client/Game/Interaction.lua) (located at SM64.Client.Game.Interaction) provides some quick ways to affect Mario in certain ways, such as Knockback & damage.
 
+This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/master/src/game/interaction.c)
+
 # Methods
 
 ## First thing first
