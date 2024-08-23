@@ -62,4 +62,4 @@ You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/
 ### **Collision Ignores**
 - The tags `CollIgnoreWall, CollIgnoreFloor, CollIgnoreCeil` make certain collision checks get ignored.
 - **Example**: You can use this for staircases which if you have intention for these to allow BLJs, using `CollIgnoreWall`
-- If you use CollIgnoreFloor, it may cause an exposed ceiling. (Intentional feature)
+- If you use `CollIgnoreFloor`, it may cause an exposed ceiling. (Semi-intentional behavior)
