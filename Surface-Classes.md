@@ -14,8 +14,9 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
   - `DEEP_QUICKSAND`, `DEEP_MOVING_QUICKSAND` (lethal, slow, depth of 160 units)
   - `QUICKSAND`, `MOVING_QUICKSAND` (depth of 60 units)
 - if the surface is of `MOVING` type, it is currently unknown how the `Force` number attribute works... [(see function in C)](https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L172)
-- ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
-- ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
+
+![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
+![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
 
 ### `SurfaceClass.BURNING`
 - To define a burning surface (or also called Lava), it should either have a tag named "Lava" or the part's material set to CrackedLava.
@@ -44,12 +45,14 @@ Surface planes only act when Mario's under a certain height of where the raycast
 You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/classes/BasePart#CanCollide) set to [false](https://create.roblox.com/docs/luau/booleans) for these planes.
 ### **Poison/toxic gas cloud plane**
 - These planes make Mario start taking damage over time. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "PoisonGasCloud".
-- ![gas cloud properties](https://github.com/user-attachments/assets/822033ab-7191-419f-ad0b-3c4d82faeab7)
-- ![poisongascloud](https://github.com/user-attachments/assets/081a8f49-2283-4d4d-b8e7-0b0a340dc967)
+
+![poisongascloud](https://github.com/user-attachments/assets/081a8f49-2283-4d4d-b8e7-0b0a340dc967)
+![gas cloud properties](https://github.com/user-attachments/assets/822033ab-7191-419f-ad0b-3c4d82faeab7)
 ### **Water planes**
 - Standard water plane, if you don't intend on using Roblox terrain water. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "Water".
-- ![water properties](https://github.com/user-attachments/assets/8cb714b8-45ff-4216-9db5-44f35b7d815f)
-- ![ignore the hands](https://github.com/user-attachments/assets/7255c348-173d-4b8b-a273-d681d35dd063)
+
+![ignore the hands](https://github.com/user-attachments/assets/7255c348-173d-4b8b-a273-d681d35dd063)
+![water properties](https://github.com/user-attachments/assets/8cb714b8-45ff-4216-9db5-44f35b7d815f)
 
 ## Special
 
