@@ -45,3 +45,8 @@ You'd want to have [CanCollide](https://create.roblox.com/docs/reference/engine/
   - Standard water plane, if you don't intend on using Roblox terrain water. To use this, add a tag to a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) named "Water".
   - ![water properties](https://github.com/user-attachments/assets/8cb714b8-45ff-4216-9db5-44f35b7d815f)
   - ![ignore the hands](https://github.com/user-attachments/assets/7255c348-173d-4b8b-a273-d681d35dd063)
+
+## Special
+
+- **Squishing ceilings**
+  - You can define a part that can squish Mario (e.g. thwomps) by using the tag "SquishMario" or if the part is Unanchored.
