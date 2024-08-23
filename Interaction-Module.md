@@ -83,7 +83,7 @@ Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whethe
 if Interaction.InteractStarOrKey(shared.LocalMario) then
     print("congraudlations you got new stare")
 
-    -- Like said before, you have to do it manually if you wish to save stars
+    -- Like said before, you have to do it yourself if you wish to save stars
 
     -- method 1: firing
     -- it's up to you to care about cheaters
