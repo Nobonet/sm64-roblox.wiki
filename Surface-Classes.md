@@ -23,7 +23,7 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
 
 ### `SurfaceClass.DEATH_PLANE`
 - Currently only accessible via FloorSurfaceClass attribute
-- This class checks, if Mario is 2048 units below the FloorHeight of this plane, then "kill" him.
+- This class checks, if Mario is below (FloorHeight + 2048), then "kill" him.
 - This class must be handled manually by your own choices. If you either have a level warp system, or just setting Mario's health to 0.
 
 ### `SurfaceClass.VERTICAL_WIND`
