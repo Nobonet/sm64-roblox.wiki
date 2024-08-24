@@ -13,7 +13,7 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
   - `SHALLOW_QUICKSAND`, `SHALLOW_MOVING_QUICKSAND` (depth of 10 units, 25 units if moving)
   - `DEEP_QUICKSAND`, `DEEP_MOVING_QUICKSAND` (lethal, slow, depth of 160 units)
   - `QUICKSAND`, `MOVING_QUICKSAND` (depth of 60 units)
-- if the surface is of `MOVING` type, you can add a number attribute named "Force" to set the angle, in world space. This number appears to be a signed 16-bit integer. If the force is 0 (or 256), it will move Mario on the +Z Axis (128 is -Z). If the force is 64, it will move Mario on the +X Axis (192, or 128+64, is -Z). ([mario_step.c#L172](https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L172))
+- if the surface is of `MOVING` type, you can add a number attribute named "Force" to set the angle, in world space. This number appears to be a signed 16-bit integer. If the force is 0 (or 256), it will move Mario on the +Z Axis (128 is -Z). If the force is 64, it will move Mario on the +X Axis (192, or 128+64, is -X). The speed appears to get slower the higher the number is. ([mario_step.c#L172](https://github.com/n64decomp/sm64/blob/master/src/game/mario_step.c#L172))
 
 ![DEEP_QUICKSAND](https://github.com/user-attachments/assets/909b2e38-1d27-47cc-b316-3e8d3bdb49c1)
 ![quicksand properties](https://github.com/user-attachments/assets/94f4dde9-f62b-414f-b4d6-2d5a6118905d)
