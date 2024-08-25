@@ -8,7 +8,7 @@ This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/m
 ## First thing first
   - These can only be ran on the Client-side (via **LocalScript** or a **Script with the [RunContext](https://devforum.roblox.com/t/live-script-runcontext/1938784) set to Client**).
   - You need to provide Mario's data table. You can quickly access it via `shared.LocalMario`.
-  - On some occasions you may need to use the Util module to transform vector positions into SM64 units. The module is located at [SM64.Client.Utils](https://github.com/Nobonet/sm64-roblox/blob/main/client/Util/init.lua), or you can quickly access it in Mario's data table (`shared.LocalMario.Util`).
+  - On some occasions you may need to use other utilities like Util.ToSM64 for converting units, the Enums dictionary, etc. for these methods. Careful!
 
 ## InteractDamage(m: Mario, point: Vector3, damage: number): boolean
 Applies damage to Mario and sets him in a knockback state, depending on the amount of damage. Returns a boolean indicating whether or not it succeeded.
