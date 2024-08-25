@@ -1,6 +1,8 @@
 # What's this for?
 The [interaction module](https://github.com/Nobonet/sm64-roblox/blob/main/client/Game/Interaction.lua) (located at SM64.Client.Game.Interaction) provides some quick ways to affect Mario in certain ways, such as Knockback & damage.
 
+For the sake of keeping things simple, I'll be avoiding the SM64 Objects shenanigans by using Position vector3s and BaseParts. Feel free to implement it yourself if you wish to (goodluckhavefun).
+
 This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/master/src/game/interaction.c)
 
 # Methods
@@ -94,4 +96,43 @@ if Interaction.InteractStarOrKey(shared.LocalMario) then
 else
     print("Can't do that right now buddy.")
 end
+```
+
+# Full examples
+
+## Touched event damage
+Using a RunContext.Client Script
+```luau
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local Part = script.Parent
+
+-- Define SM64 stuff
+
+local SM64 = workspace.SM64 -- Change path if you put it somewhere else
+local Interaction = require(SM64.Client.Game.Interaction)
+local Util = require(SM64.Client.Util)
+
+-- We want to make sure Mario isn't nil
+local Mario; do
+    repeat task.wait() until shared.LocalMario
+    Mario = shared.LocalMario
+end
+
+local function onTouched(hit: BasePart)
+    local LocalCharacter = LocalPlayer.Character -- Our client character
+    local Humanoid = hit.Parent:FindFirstChildWhichIsA("Humanoid") -- The humanoid that touched this part
+
+    -- We want to check if the Character that touched this part was us, the LocalPlayer.
+    if Mario and (LocalCharacter and Humanoid:IsDescendantOf(LocalCharacter)) then
+        -- Apply damage on Mario, if possible. We make sure the Position is in SM64 units.
+        -- Let's say we're doing just 1 slice of damage.
+        -- Mario and this function already handles i-frames on their own, so we don't have to worry.
+        Interaction.InteractDamage(Mario, Util.ToSM64(part.Position), 1)
+    end
+end
+
+-- Start listening to touched signals
+Part.Touched:Connect(onTouched)
 ```
