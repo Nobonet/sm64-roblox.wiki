@@ -104,24 +104,36 @@ end
 Let's make a part that damages Mario when touched, using a [RunContext.Client Script](https://devforum.roblox.com/t/live-script-runcontext/1938784).
 
 Careful with the Update hz difference between Roblox and SM64, incorrect things may happen!
+
+- Let's define our LocalPlayer (us). If you haven't remembered in the slightest somehow, this must be ran in a Client script. Then, declare the part that we want to listen to the Touched signal to.
 ```luau
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
-local Part = script.Parent
+local Part: BasePart = script.Parent
+```
 
--- Define SM64 stuff
-
+- Next, let's define the stuff from the SM64 folder. For this, we just need Interaction and Util.
+```luau
 local SM64 = workspace.SM64 -- Change path if you put it somewhere else
 local Interaction = require(SM64.Client.Game.Interaction)
 local Util = require(SM64.Client.Util)
+```
 
--- We want to make sure Mario isn't nil
+- Now we just get Mario from the `shared` table.
+```luau
+-- You can do this if you worry about this script loading before Mario does.
 local Mario; do
     repeat task.wait() until shared.LocalMario
     Mario = shared.LocalMario
 end
 
+-- If you just program good, you don't.
+local Mario = shared.LocalMario
+```
+
+- We've prepared every variable we need so far. Let's go on and make a function that runs once the Touched event has been fired.
+```luau
 local function onTouched(hit: BasePart)
     local LocalCharacter = LocalPlayer.Character -- Our client character
     local Humanoid = hit.Parent:FindFirstChildWhichIsA("Humanoid") -- The humanoid that touched this part
@@ -134,7 +146,32 @@ local function onTouched(hit: BasePart)
         Interaction.InteractDamage(Mario, Util.ToSM64(Part.Position), 1)
     end
 end
+```
 
--- Start listening to touched signals
+- That's it, let's hook it up, then watch the magic happen. Unless there was a mistake on your end...
+```luau
 Part.Touched:Connect(onTouched)
 ```
+
+## Auto-completion
+
+Need the intellisense autocompletion for Mario? You can fetch the type here.
+
+```luau
+-- Fetch SM64 and the Mario module.
+local SM64 = workspace.SM64
+local Mario = require(SM64.Client.Mario)
+-- Get our type from here.
+type Mario = Mario.Mario
+-- Done! The auto-complete should detect it automatically.
+local Mario: Mario = shared.LocalMario
+```
+
+![](https://github.com/user-attachments/assets/b4a2b5a5-7c00-4d26-bb28-841095871edd)
+
+# See you next time
+Go ahead and make something cool with these!
+
+You can always come back here if you forgot something, or if there's something new to see.
+
+<img src="https://github.com/user-attachments/assets/e77086ca-7b04-45a2-954e-44879ce1668a" width="100" height="128">
