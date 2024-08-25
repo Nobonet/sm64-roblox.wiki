@@ -101,7 +101,7 @@ end
 # Full examples
 
 ## Touched event damage
-Using a RunContext.Client Script
+Let's make a part that damages Mario when touched, Using a [RunContext.Client Script](https://devforum.roblox.com/t/live-script-runcontext/1938784).
 ```luau
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
