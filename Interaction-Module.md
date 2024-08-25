@@ -127,7 +127,7 @@ local function onTouched(hit: BasePart)
     local Humanoid = hit.Parent:FindFirstChildWhichIsA("Humanoid") -- The humanoid that touched this part
 
     -- We want to check if the Character that touched this part was us, the LocalPlayer.
-    if Mario and (LocalCharacter and Humanoid:IsDescendantOf(LocalCharacter)) then
+    if Mario and (LocalCharacter and Humanoid and Humanoid:IsDescendantOf(LocalCharacter)) then
         -- Apply damage on Mario, if possible. We make sure the Position is in SM64 units.
         -- Let's say we're doing just 1 slice of damage.
         -- Mario and this function already handles i-frames on their own, so we don't have to worry.
