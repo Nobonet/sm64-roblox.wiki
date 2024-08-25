@@ -102,6 +102,8 @@ end
 
 ## Touched event damage
 Let's make a part that damages Mario when touched, using a [RunContext.Client Script](https://devforum.roblox.com/t/live-script-runcontext/1938784).
+
+Careful with the Update hz difference between Roblox and SM64, incorrect things may happen!
 ```luau
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
