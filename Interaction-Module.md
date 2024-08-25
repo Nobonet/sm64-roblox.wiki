@@ -101,7 +101,7 @@ end
 # Full examples
 
 ## Touched event damage
-Let's make a part that damages Mario when touched, Using a [RunContext.Client Script](https://devforum.roblox.com/t/live-script-runcontext/1938784).
+Let's make a part that damages Mario when touched, using a [RunContext.Client Script](https://devforum.roblox.com/t/live-script-runcontext/1938784).
 ```luau
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -129,7 +129,7 @@ local function onTouched(hit: BasePart)
         -- Apply damage on Mario, if possible. We make sure the Position is in SM64 units.
         -- Let's say we're doing just 1 slice of damage.
         -- Mario and this function already handles i-frames on their own, so we don't have to worry.
-        Interaction.InteractDamage(Mario, Util.ToSM64(part.Position), 1)
+        Interaction.InteractDamage(Mario, Util.ToSM64(Part.Position), 1)
     end
 end
 
