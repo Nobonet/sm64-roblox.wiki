@@ -156,6 +156,7 @@ Part.Touched:Connect(onTouched)
 ## Auto-completion
 
 Need the intellisense autocompletion for Mario? You can fetch the type here.
+(Not sure what this is? Check out the [Type checking documentation](https://create.roblox.com/docs/luau/type-checking).)
 
 ```luau
 -- Fetch SM64 and the Mario module.
