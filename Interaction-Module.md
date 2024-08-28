@@ -98,6 +98,28 @@ else
 end
 ```
 
+## InteractPole(m: Mario, pole: BasePart): boolean
+Makes Mario climb on a part that should act as a vertical pole, like trees or DDD moving poles. Returns a boolean indicating whether or not it succeeded.
+
+- **m**: Mario's data table
+- **pole**: The part Mario will climb on
+
+```luau
+-- InteractStarOrKey example
+local Pole: BasePart = script.Parent
+local Mario = shared.LocalMario
+
+if Interaction.InteractPole(Mario, Pole) then
+    print("I ran out of ideas for print messages")
+end
+```
+
+- **Usage notes**
+  - Poles use extents size, so don't worry about strict part rotation (If the part's size is `16, 1, 1` and the part's rotation is `0, 0, 90` it will still work just fine)
+  - Poles cannot be slanted, can only apply vertical movement
+  - Supports horizontally moving parts, but not vertically moving
+  - It's recommended for the pole part to have CanCollide off, and the hitbox to be bigger (use an invisible touch part OR a mesh along with scale)
+
 # Full examples
 
 ## Touched event damage
