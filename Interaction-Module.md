@@ -45,7 +45,7 @@ local pseudoObj = {
 -- Call the interaction function we wish to use
 Interaction.InteractNAME(Mario, pseudoObj)
 
--- Callin without variable
+-- Calling without variable
 Interaction.InteractNAME(Mario, {
     RbxPart = part,
     DamageOrCoinValue = 4,
@@ -73,7 +73,7 @@ Interaction.InteractNAME(Mario, object)
 
 All of these methods take these arguments:
 - **Mario m**: Mario's data table (You can quickly access it from shared.LocalMario)
-- *Object o**: The object, or pseudo-object table
+- **Object o**: The object, or pseudo-object table
 - **number? interactType**: Not really used. Seems like InteractGrabble only uses it
 
 ## InteractDamage(m: Mario, o: Object): boolean
