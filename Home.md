@@ -27,3 +27,22 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
   - Learn how to use the provided SurfaceClasses [here](https://github.com/Nobonet/sm64-roblox/wiki/Surface-Classes).
 - **Interaction Module**
   - To learn how to quickly apply effects to Mario, such as Damage and Knockback (likely from your entity objects as the source) [here](https://github.com/Nobonet/sm64-roblox/wiki/Interaction-Module).
+
+# Miscellaneous content
+
+## Code FFlags
+By digging through the code, you may notice variables prefixed by `FFLAG_` at the very top. These variables switch between custom code OR standard, default decomp ported code. They are categorized under:
+
+- **Miscellaneous**
+  - Miscellaneous code that is a completely new concept apart from vanilla SM64.
+  - `SM64.Client.Mario, FFLAG_USE_INERTIA`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms.
+- **Fix**
+  - Code that fixes some behavior, as to get a better result.
+  - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
+  - `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
+- **Cheat**
+  - Cheat-type code.
+  - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE`: Enables god mode.
+  - `SM64.Client.Mario, FFLAG_FLOOR_NEVER_SLIPPERY`: Floor slipperiness is always NOT_SLIPPERY.
+- **Other**
+  - `SM64.Client, FFLAG_AUTO_RESET_ON_DEAD`: Built-in auto reset solution. If you handle this on your own, remove or disable anything related to it.
