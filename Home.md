@@ -37,7 +37,7 @@ By digging through the code, you may notice variables prefixed by `FFLAG_` at th
 Miscellaneous code that is a completely new concept apart from vanilla SM64.
 - `SM64.Client.Mario, FFLAG_USE_INERTIA, default false`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms.
 ### **Fix**
-Code that fixes some behavior, as to get a better result.
+Code that fixes or drastically changes some behavior, as to get a better result.
 - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING, default false`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
 - `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP, default false`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
 ### **Cheat**
