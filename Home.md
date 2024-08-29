@@ -33,13 +33,16 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
 ## Code FFlags
 By digging through the code, you may notice variables prefixed by `FFLAG_` at the very top. These variables switch between custom code OR standard, default decomp ported code.
 
-- **Miscellaneous**: Miscellaneous code that is a completely new concept apart from vanilla SM64.
-  - `SM64.Client.Mario, FFLAG_USE_INERTIA, default false`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms.
-- **Fix**: Code that fixes some behavior, as to get a better result.
-  - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING, default false`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
-  - `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP, default false`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
-- **Cheat**: Cheat-type code.
-  - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE, default false`: Enables god mode, health-wise.
-  - `SM64.Client.Mario, FFLAG_FLOOR_NEVER_SLIPPERY, default false`: Floor slipperiness is always NOT_SLIPPERY.
-- **Other**
-  - `SM64.Client, FFLAG_AUTO_RESET_ON_DEAD, default true`: Built-in auto reset solution. If you handle this on your own, remove or disable anything related to it.
+### **Miscellaneous**
+Miscellaneous code that is a completely new concept apart from vanilla SM64.
+- `SM64.Client.Mario, FFLAG_USE_INERTIA, default false`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms.
+### **Fix**
+Code that fixes some behavior, as to get a better result.
+- `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING, default false`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
+- `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP, default false`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
+### **Cheat**
+Cheat-type code.
+- `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE, default false`: Enables god mode, health-wise.
+- `SM64.Client.Mario, FFLAG_FLOOR_NEVER_SLIPPERY, default false`: Floor slipperiness is always NOT_SLIPPERY.
+### **Other**
+- `SM64.Client, FFLAG_AUTO_RESET_ON_DEAD, default true`: Built-in auto reset solution. If you handle this on your own, remove or disable anything related to it.
