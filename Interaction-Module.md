@@ -45,7 +45,7 @@ local pseudoObj = {
 -- Call the interaction function we wish to use
 Interaction.InteractNAME(Mario, pseudoObj)
 
--- Fast calling
+-- Callin without variable
 Interaction.InteractNAME(Mario, {
     RbxPart = part,
     DamageOrCoinValue = 4,
