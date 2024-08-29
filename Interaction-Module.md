@@ -44,6 +44,12 @@ local pseudoObj = {
 
 -- Call the interaction function we wish to use
 Interaction.InteractNAME(Mario, pseudoObj)
+
+-- Fast calling
+Interaction.InteractNAME(Mario, {
+    RbxPart = part,
+    DamageOrCoinValue = 4,
+})
 ```
 - If you have your own Object class, or something along these lines, you can pass that object class instead. However, it may depend on how you did it. I specifically used metatables, and different variable names/types (Numbers PosX, PosY and PosZ have been merged to Vector3 Position, and none of the variables are prefixed with o, like oPosX). If you're not using metatables, you may need to change the code of the module so that it accepts any table, in the function `isPseudoObject`.
 ```luau
