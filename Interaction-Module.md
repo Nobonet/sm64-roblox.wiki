@@ -60,6 +60,10 @@ local object = Object.new()
 Interaction.InteractNAME(Mario, object)
 ```
 
+**why is it even called a pseudo-object?**
+
+idk
+
 # Methods
 
 ## First thing first
