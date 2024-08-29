@@ -39,7 +39,7 @@ By digging through the code, you may notice variables prefixed by `FFLAG_` at th
   - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
   - `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
 - **Cheat**: Cheat-type code.
-  - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE`: Enables god mode.
+  - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE`: Enables god mode, health-wise.
   - `SM64.Client.Mario, FFLAG_FLOOR_NEVER_SLIPPERY`: Floor slipperiness is always NOT_SLIPPERY.
 - **Other**
   - `SM64.Client, FFLAG_AUTO_RESET_ON_DEAD`: Built-in auto reset solution. If you handle this on your own, remove or disable anything related to it.
