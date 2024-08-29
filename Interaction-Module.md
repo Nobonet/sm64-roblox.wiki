@@ -60,7 +60,7 @@ local object = Object.new()
 Interaction.InteractNAME(Mario, object)
 ```
 
-**why is it even called a pseudo-object?**
+**why is it even called a "pseudo-object"?**
 
 <img src="https://github.com/user-attachments/assets/925e4493-9f6c-450d-96b3-fccdb820e536" width="100" height="72">
 
