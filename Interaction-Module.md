@@ -15,7 +15,7 @@ We'll call these simple table objects **Pseudo-objects** here. How it works:
 - If some of these values exist in the pseudo-object, it won't be overriden.
 - Do note that the position is the bottom of the Part's extents, or the very bottom of the BasePart. (partExtentsSize - part.Position)
 
-What it should look like, and what values it can accept:
+**What it should look like, and what values it can accept**
 ```luau
 local PseudoObject = {
     -- [BasePart] For auto-translating values.
@@ -31,8 +31,28 @@ local PseudoObject = {
     Position = Vector3.new(0, 64, 0),
 }
 ```
-
 If necessary, you can use `Interaction.PreparePseudoObject(o: Object): Object` to quickly apply emulated values to the pseudo-object.
+
+**Ways to call Interaction**
+- When using Pseudo-objects, it would otherwise look like this:
+```luau
+-- Create our pseudo-object
+local pseudoObj = {
+    RbxPart = part, -- Part to use for object value emulation
+    DamageOrCoinValue = 4, -- Some special arg
+}
+
+-- Call the interaction function we wish to use
+Interaction.InteractNAME(Mario, pseudoObj)
+```
+- If you have your own Object class, or something along these lines, you can pass that object class. However, it may depend on how you did it. I specifically used metatables, and shortened variable names (Numbers PosX, PosY and PosZ have been merged to Vector3 Position, and none of the variables are prefixed with o, like oPosX). If you're not using metatables, you may need to change the code of the module so that it accepts any table, in the function `isPseudoObject`.
+```luau
+-- Custom SM64 object class
+local object = Object.new()
+
+-- Call the interaction function we wish to use
+Interaction.InteractNAME(Mario, object)
+```
 
 # Methods
 
