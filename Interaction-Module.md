@@ -13,7 +13,7 @@ We'll call these simple table objects **Pseudo-objects** here. How it works:
 - The interaction module attempts to automatically detect pseudo-objects and transform them (or, emulating some object values that SM64 uses, atleast in decomp).
 - It uses a key named RbxPart to translate `Position`, `HitboxRadius`, `HitboxHeight`, `FaceAnglePitch`, `FaceAngleYaw`, `FaceAngleRoll`, etc. These are in SM64 units automatically.
 - If there's no RbxPart, some of these values will be set to a default.
-- Do note that the position is the bottom of the Part's extents, or the very bottom of the BasePart. (part.Position - partExtentsSize * 0.5)
+- Do note that the position is the bottom of the Part's extents, or the very bottom of the BasePart (`part.Position - partExtentsSize * 0.5`).
 
 **What it should look like, and what values it can accept**
 ```luau
