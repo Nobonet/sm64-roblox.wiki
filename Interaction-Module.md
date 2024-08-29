@@ -5,6 +5,35 @@ For the sake of keeping things simple, I'll be avoiding the SM64 Objects shenani
 
 This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/master/src/game/interaction.c)
 
+# Objects & Pseudo-objects
+
+Like in SM64, this module needs objects. However, to keep things simple, I've made it so you can use these methods WITHOUT the confusing and complicated object system from SM64 by allowing you to input simple dictionary tables. However, you're free to use your own object solutions (with metatables, ported code from decomp, etc) without issues. It attempts to detect them, but do note that the way it detects objects is by checking if it's a table and if it has a metatable.
+
+We'll call these simple table objects **Pseudo-objects** here. How it works:
+- The interaction module attempts to automatically detect pseudo-objects and transform (or, emulate some object values) them (or, emulating some object values that SM64 uses, atleast in decomp).
+- It uses a key named RbxPart to translate `Position`, `HitboxRadius`, `HitboxHeight`, `FaceAnglePitch`, `FaceAngleYaw`, `FaceAngleRoll`, etc. These are in SM64 units automatically.
+- If some of these values exist in the pseudo-object, it won't be overriden.
+- Do note that the position is the bottom of the Part's extents, or the very bottom of the BasePart. (partExtentsSize - part.Position)
+
+What it should look like, and what values it can accept:
+```luau
+local PseudoObject = {
+    -- [BasePart] For auto-translating values.
+    RbxPart = Part,
+    -- [number] For damage, or coins. Defaults to 0 if nil.
+    DamageOrCoinValue = 1,
+    -- [number?] For InteractCap. Pseudo-objects only, this is not a real object value in decomp.
+    CapFlag = MarioFlags.METAL_CAP,
+    -- [boolean?] For InteractBounceTop. Makes Mario go on the twirling action and go upwards when successfully stomped.
+    TwirlBounce = false,
+
+    -- You can also specify values that it tries to emulate. Once you do, it won't be overriden.
+    Position = Vector3.new(0, 64, 0),
+}
+```
+
+If necessary, you can use `Interaction.PreparePseudoObject(o: Object): Object` to quickly apply emulated values to the pseudo-object.
+
 # Methods
 
 ## First thing first
@@ -12,52 +41,63 @@ This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/m
   - You need to provide Mario's data table. You can quickly access it via `shared.LocalMario`.
   - On some occasions you may need to use other utilities like Util.ToSM64 for converting units, the Enums dictionary, etc. for these methods. Careful!
 
-## InteractDamage(m: Mario, point: Vector3, damage: number): boolean
+All of these methods take these arguments:
+- **Mario m**: Mario's data table (You can quickly access it from shared.LocalMario)
+- *Object o**: The object, or pseudo-object table
+- **number? interactType**: Not really used. Seems like InteractGrabble only uses it
+
+## InteractDamage(m: Mario, o: Object): boolean
 Applies damage to Mario and sets him in a knockback state, depending on the amount of damage. Returns a boolean indicating whether or not it succeeded.
-  - **m**: Mario's data table
-  - **point**: A point in the world where Mario received the damage, in SM64 units (If it's not in SM64 units, do `Util.ToSM64(point)`)
-  - **damage**: The amount of damage to inflict Mario (Defaults to 0)
 ```luau
 -- InteractDamage example
-local position = Util.ToSM64(somePart.Position)
-if Interaction.InteractDamage(shared.LocalMario, position, 4) then
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractDamage(shared.LocalMario, {
+    RbxPart = part,
+    DamageOrCoinValue = 4,
+})
+
+if interactionSuccess then
     print("Inflicted damage upon Mario")
 else
     print("Mario is invulnerable, damage failed")
 end
 ```
 
-## InteractFlame(m: Mario): boolean
+## InteractFlame(m: Mario, o: Object): boolean
 Sets Mario on the Burning-while-running-and-stuff action. Returns a boolean indicating whether or not it succeeded.
-  - **m**: Mario's data table
 ```luau
 -- InteractFlame example
-if Interaction.InteractFlame(shared.LocalMario) then
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractFlame(shared.LocalMario, {
+    RbxPart = part,
+})
+
+if interactionSuccess then
     print("mario is BURNING!!!!!")
 else
     print("Mario is invulnerable, failed to set him on fire. Would've been Funny and cool and awesome if it did set him on fire ... Try again some other time .")
 end
 ```
 
-## InteractKoopaShell(m: Mario, point: Vector3): boolean
+## InteractKoopaShell(m: Mario, o: Object): boolean
 Sets Mario on the Riding shell action. Returns a boolean indicating whether or not it succeeded.
- - **m**: Mario's data table
- - **point**: The position where the Koopa shell is, in SM64 units, just so it can determine the way he received the shell more appropiately (If it's not in SM64 units, do `Util.ToSM64(point)`)
 ```luau
 -- InteractKoopaShell example
-local shell: BasePart = script.Parent
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractKoopaShell(shared.LocalMario, {
+    RbxPart = part,
+})
 
-if Interaction.InteractKoopaShell(shared.LocalMario, Util.ToSM64(shell.Position)) then
+if interactionSuccess then
     print("YOU GO MARIO!!")
 else
     print("Not yet fit for skating sorry")
 end
 ```
 
-## InteractCap(m: Mario, capFlag: number): boolean
+## InteractCap(m: Mario, o: Object | number): boolean
 Makes Mario pick up an ability cap. Returns a boolean indicating whether or not it succeeded.
- - **m**: Mario's data table
- - **capFlag**: The number flag to apply on Mario, it accepts these values below:
+ - **o** can be either an Object table, or a number flag if you don't wish to pass any. For the number flag, it accepts these values below:
    - `0x01` MarioFlags.NORMAL_CAP
    - `0x02` MarioFlags.VANISH_CAP
    - `0x04` MarioFlags.METAL_CAP
@@ -67,22 +107,35 @@ Makes Mario pick up an ability cap. Returns a boolean indicating whether or not 
 local Mario = shared.LocalMario
 local MarioFlags = Mario.Enums.MarioFlags
 
-if Interaction.InteractCap(Mario, MarioFlags.WING_CAP) then
+local part: BasePart = script.Parent
+
+-- You can pass an Object table, or a number flag.
+-- When passing a number, interactionSuccess = Interaction.InteractCap(Mario, MarioFlags.WING_CAP)
+local interactionSuccess = Interaction.InteractCap(Mario, {
+    RbxPart = part,
+    CapFlag = MarioFlags.WING_CAP,
+})
+
+if interactionSuccess then
     print("https://www.youtube.com/watch?v=I3SzwS2Coas")
 else
     print("Failed to pick up wing cap")
 end
 ```
 
-## InteractStarOrKey(m: Mario): boolean
+## InteractStarOrKey(m: Mario, o: Object): boolean
 Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whether or not it succeeded.
 
 **NOTE:** Does nothing for saving which stars were collected, you have to do this on your own!
- - **m**: Mario's data table
 ```luau
 -- InteractStarOrKey example
 
-if Interaction.InteractStarOrKey(shared.LocalMario) then
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractStarOrKey(shared.LocalMario, {
+    RbxPart = part,
+})
+
+if interactionSuccess then
     print("congraudlations you got new stare")
 
     -- Like said before, you have to do it yourself if you wish to save stars
@@ -98,27 +151,27 @@ else
 end
 ```
 
-## InteractPole(m: Mario, pole: BasePart): boolean
-Makes Mario climb on a part that should act as a vertical pole, like trees or DDD moving poles. Returns a boolean indicating whether or not it succeeded.
-
-- **m**: Mario's data table
-- **pole**: The part Mario will climb on
+## InteractPole(m: Mario, o: Object): boolean
+Makes Mario climb on an object that should act as a vertical pole, like trees or Dire Dire Docks moving poles. Returns a boolean indicating whether or not it succeeded.
 
 ```luau
--- InteractStarOrKey example
-local Pole: BasePart = script.Parent
-local Mario = shared.LocalMario
+-- InteractPole example
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractPole(shared.LocalMario, {
+    RbxPart = part,
+})
 
-if Interaction.InteractPole(Mario, Pole) then
+
+if interactionSuccess then
     print("I ran out of ideas for print messages")
 end
 ```
 
 - **Usage notes**
-  - Poles use extents size, so don't worry about strict part rotation (If the part's size is `16, 1, 1` and the part's rotation is `0, 0, 90` it will still work just fine)
+  - When using pseudo-objects, poles use extents size, so don't worry about strict part rotation (If the part's size is `16, 1, 1` and the part's rotation is `0, 0, 90` it will still work just fine)
   - Poles cannot be slanted, can only apply vertical movement
-  - Supports horizontally moving parts, but not vertically moving
-  - It's recommended for the pole part to have CanCollide off, and the hitbox to be bigger (use an invisible touch part OR a mesh along with scale)
+  - Supports horizontally moving objects, but not vertically moving
+  - When using pseudo-objects, it's recommended for the pole part to have CanCollide off, and the hitbox to be bigger (use an invisible touch part OR a mesh along with scale)
 
 # Full examples
 
@@ -133,6 +186,16 @@ local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 
 local Part: BasePart = script.Parent
+
+-- [!!!] VERY IMPORTANT STEP
+-- This is a pseudo object. It's an emulated SM64 object that tries to
+-- resemble a real object, but since it's a simple table with RbxPart,
+-- it will work like it should in SM64 because the Interaction module
+-- will take care of it automatically by "faking" values.
+local PseudoObject = {
+    RbxPart = Part,
+    DamageOrCoinValue = 1,
+}
 ```
 
 - Next, let's define the stuff from the SM64 folder. For this, we just need Interaction and Util.
@@ -165,7 +228,7 @@ local function onTouched(hit: BasePart)
         -- Apply damage on Mario, if possible. We make sure the Position is in SM64 units.
         -- Let's say we're doing just 1 slice of damage.
         -- Mario and this function already handles i-frames on their own, so we don't have to worry.
-        Interaction.InteractDamage(Mario, Util.ToSM64(Part.Position), 1)
+        Interaction.InteractDamage(Mario, PseudoObject)
     end
 end
 ```
