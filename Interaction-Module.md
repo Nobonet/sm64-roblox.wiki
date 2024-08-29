@@ -89,8 +89,9 @@ else
 end
 ```
 
-## InteractFlame(m: Mario, o: Object): boolean
+## InteractFlame(m: Mario, o: Object?): boolean
 Sets Mario on the Burning-while-running-and-stuff action. Returns a boolean indicating whether or not it succeeded.
+You may skip the `Object o` argument.
 ```luau
 -- InteractFlame example
 local part: BasePart = script.Parent
