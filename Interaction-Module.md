@@ -77,6 +77,8 @@ All of these methods take these arguments:
 - **number? interactType**: Not really used. Seems like InteractGrabbable only uses it
 
 ## InteractDamage(m: Mario, o: Object): boolean
+**Relevant Values:** `number DamageOrCoinValue`
+
 Applies damage to Mario and sets him in a knockback state, depending on the amount of damage. Returns a boolean indicating whether or not it succeeded.
 ```luau
 -- InteractDamage example
@@ -94,6 +96,8 @@ end
 ```
 
 ## InteractFlame(m: Mario, o: Object?): boolean
+**Relevant Values:** `<none>`
+
 Sets Mario on the Burning-while-running-and-stuff action. Returns a boolean indicating whether or not it succeeded.
 You may skip the `Object o` argument.
 ```luau
@@ -111,6 +115,8 @@ end
 ```
 
 ## InteractKoopaShell(m: Mario, o: Object): boolean
+**Relevant Values:** `<none>`
+
 Sets Mario on the Riding shell action. Returns a boolean indicating whether or not it succeeded.
 ```luau
 -- InteractKoopaShell example
@@ -127,6 +133,8 @@ end
 ```
 
 ## InteractCap(m: Mario, o: Object | number): boolean
+**Relevant Values:** `number CapFlag`
+
 Makes Mario pick up an ability cap. Returns a boolean indicating whether or not it succeeded.
  - **o** can be either an Object table, or a number flag if you don't wish to pass any. For the number flag, it accepts these values below:
    - `0x01` MarioFlags.NORMAL_CAP
@@ -155,6 +163,8 @@ end
 ```
 
 ## InteractStarOrKey(m: Mario, o: Object): boolean
+**Relevant Values:** `<none>`
+
 Sets Mario on the Star-Or-Key pickup action. Returns a boolean indicating whether or not it succeeded.
 
 **NOTE:** Does nothing for saving which stars were collected, you have to do this on your own!
@@ -183,6 +193,8 @@ end
 ```
 
 ## InteractPole(m: Mario, o: Object): boolean
+**Relevant Values:** `<none>`
+
 Makes Mario climb on an object that should act as a vertical pole, like trees or Dire Dire Docks moving poles. Returns a boolean indicating whether or not it succeeded.
 
 ```luau
@@ -203,6 +215,39 @@ end
   - Poles cannot be slanted, can only apply vertical movement
   - Supports horizontally moving objects, but not vertically moving
   - When using pseudo-objects, it's recommended for the pole part to have CanCollide off, and the hitbox to be bigger (use an invisible touch part OR a mesh along with scale)
+
+## InteractBounceTop(m: Mario, o: Object): boolean
+**Relevant Values:** `number DamageOrCoinValue`
+
+Makes Mario either bounce on the object, attack the object, or get hurt by the object. Returns true indicating if Mario (maybe) got damaged by the object or not.
+**Note:** If Mario bounced on the object, [he will be teleported to the very top of it](https://github.com/n64decomp/sm64/blob/9921382a68bb0c865e5e45eb594d9c64db59b1af/src/game/interaction.c#L516).
+
+```luau
+local part: BasePart = script.Parent
+local interactionSuccess = Interaction.InteractBounceTop(shared.LocalMario, {
+    RbxPart = part,
+    DamageOrCoinValue = 1,
+})
+
+if interactionSuccess then
+    print("mario got pwned")
+else
+    print("YEOUCH")
+end
+```
+
+## InteractCoin(m: Mario, o: Object?): boolean
+**Relevant Values:** `number DamageOrCoinValue`
+
+Adds to Mario's NumCoins value and increments Mario's HealCounter depending on the DamageOrCoinValue. Always returns false.
+
+```luau
+local part: BasePart = script.Parent
+Interaction.InteractCoin(shared.LocalMario, {
+    RbxPart = part,
+    DamageOrCoinValue = 1,
+})
+```
 
 # Full examples
 
