@@ -74,7 +74,7 @@ Interaction.InteractNAME(Mario, object)
 All of these methods take these arguments:
 - **Mario m**: Mario's data table (You can quickly access it from shared.LocalMario)
 - **Object o**: The object, or pseudo-object table
-- **number? interactType**: Not really used. Seems like InteractGrabble only uses it
+- **number? interactType**: Not really used. Seems like InteractGrabbable only uses it
 
 ## InteractDamage(m: Mario, o: Object): boolean
 Applies damage to Mario and sets him in a knockback state, depending on the amount of damage. Returns a boolean indicating whether or not it succeeded.
