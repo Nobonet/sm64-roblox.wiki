@@ -36,7 +36,6 @@ By digging through the code, you may notice variables prefixed by `FFLAG_` at th
 ### **Miscellaneous**
 Miscellaneous code that is a completely new concept apart from vanilla SM64.
 - `SM64.Client.Mario, FFLAG_USE_INERTIA, default false`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms.
-- `SM64.Client.Mario.Automatic, FFLAG_BETTER_HANGING, default false`: Better hangable ceiling controls. [This is ported from HackerSM64.](https://github.com/HackerN64/HackerSM64/)
 ### **Fix**
 Code that fixes or drastically changes some behavior, as to get a better result.
 - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING, default false`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
@@ -45,5 +44,7 @@ Code that fixes or drastically changes some behavior, as to get a better result.
 Cheat-type code.
 - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE, default false`: Enables god mode, health-wise.
 - `SM64.Client.Mario, FFLAG_FLOOR_NEVER_SLIPPERY, default false`: Floor slipperiness is always NOT_SLIPPERY.
+### From other repositories
+- `SM64.Client.Mario.Automatic, FFLAG_BETTER_HANGING, default false`: Better hangable ceiling controls. [This is ported from HackerSM64.](https://github.com/HackerN64/HackerSM64/)
 ### **Other**
 - `SM64.Client, FFLAG_AUTO_RESET_ON_DEAD, default true`: Built-in auto reset solution. If you handle this on your own, remove or disable anything related to it.
