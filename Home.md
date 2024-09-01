@@ -47,4 +47,4 @@ Cheat-type code.
 ### **Fix**
 Code that fixes or drastically changes some behavior, as to get a better result.
 - `SM64.Client.Mario, FFLAG_FIX_WALLCUCKING, default false`: Picks the best wall depending on Mario's facing angle. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=42))
-- `SM64.Client.Mario, FFLAG_CONTINOUS_INSTEAD_OF_QSTEP, default false`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
+- `SM64.Client.Mario, FFLAG_CONTINUOUS_INSTEAD_OF_QSTEP, default false`: Makes mario run in continuous single steps then cast a ray to verify collision between them. (See [Kaze's video on this topic](https://youtu.be/TSCzC-WECw8?t=89))
