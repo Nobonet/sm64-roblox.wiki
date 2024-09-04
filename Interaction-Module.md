@@ -7,7 +7,7 @@ This module is based on [interaction.c](https://github.com/n64decomp/sm64/blob/m
 
 # Objects & Pseudo-objects
 
-Like in SM64, this module needs objects. But to keep things simple, I've made it so you can use these methods WITHOUT the confusing and complicated object system from SM64 by allowing you to input simple dictionary tables. However, you're free to use your own object solutions (with metatables, ported code from decomp, etc) without issues. It attempts to detect them, but do note that the way it detects objects is by checking if it's a table and if it doesn't have a metatable.
+Like in SM64, this module needs objects. But to keep things simple, I've made it so you can use these methods WITHOUT the confusing and complicated object system from SM64 by allowing you to input simple dictionary tables. However, you're free to use your own object solutions (with metatables, ported code from decomp, etc) without issues. It attempts to detect them, but do note that the way it detects objects is by checking if it's a table and if it has a metatable (pseudo-objects don't have metatables).
 
 We'll call these simple table objects **Pseudo-objects** here. How it works:
 - The interaction module attempts to automatically detect pseudo-objects and transform them (or, emulating some object values that SM64 uses, atleast in decomp).
