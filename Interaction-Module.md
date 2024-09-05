@@ -76,6 +76,11 @@ All of these methods take these arguments:
 - **Object o**: The object, or pseudo-object table
 - **number? interactType**: Not really used. Seems like InteractGrabbable only uses it
 
+You'll need to require the Interaction module, to access its contents.
+```luau
+local Interaction = require(workspace.SM64.Game.Interaction)
+```
+
 ## InteractDamage(m: Mario, o: Object): boolean
 **Relevant Values:** `number DamageOrCoinValue`
 
