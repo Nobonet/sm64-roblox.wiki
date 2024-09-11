@@ -36,6 +36,7 @@ By digging through the code, you may notice variables prefixed by `FFLAG_` at th
 ### From other repositories
 - `SM64.Client.Mario.Automatic, FFLAG_BETTER_HANGING, default false`: Better hangable ceiling controls. [This is ported from HackerSM64.](https://github.com/HackerN64/HackerSM64/)
 - `SM64.Client.Game.PlatformDisplacement, FFLAG_USE_INERTIA, default false`: Enables Inertia propulsion when Mario is in the air, gained by AssemblyVelocity platforms. [This is ported from HackerSM64.](https://github.com/HackerN64/HackerSM64/)
+- `SM64.Client.Mario.Airborne, FFLAG_WALL_SLIDING, default false`: Enables Wall sliding, as seen in modern titles, instead of bonking and a frame timer. [This is ported from SM64Plus.](https://github.com/MorsGames/sm64plus/)
 ### **Cheat**
 Cheat-type code.
 - `SM64.Client.Mario, FFLAG_DEGREELESSNESS_MODE, default false`: Enables god mode, health-wise.
