@@ -1,6 +1,6 @@
 # sm64-roblox extended
 ### Huh?
-- This fork aims to add more to the [sm64-roblox project by @MaximumADHD](https://github.com/MaximumADHD/sm64-roblox), to include gameplay content like Mario's Health, Quicksand, Hangable ceils, Squishing surfaces (e.g thwomps), and so on
+- This fork aims to add more to the [sm64-roblox project by @MaximumADHD](https://github.com/MaximumADHD/sm64-roblox), to include gameplay content like Mario's Health, Quicksand, Hangable ceils, Squishing surfaces (e.g thwomps), and so on. I will also add more than just that, such as how you can switch between vanilla code and custom code (e.g. vanilla wall-kicks <--> wall sliding).
 
 ### Some of these actions are inaccessible by normal means?
 - This time, you're on your own here. More than that, I cannot promise. You'll have to find a way of how and when to activate these.
