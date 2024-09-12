@@ -36,5 +36,5 @@ I have implemented FFlags that switch over vanilla code <--> custom code, plus o
 Includes:
 - Code ported from other SM64-related repositories. I've picked SM64Plus, HackerSM64, Rovertronic's BTCM Hack.
 - Code that does otherwise-better implementations for replacing vanilla solutions, such as using continuous movement instead of quarter steps.
-- Code that is a new thing from vanilla, such as implementing airborne inertia for when Mario is in moving platforms.
+- Code that is a new thing from vanilla, such as implementing airborne inertia for when Mario leaves moving platforms.
 - etcetera
