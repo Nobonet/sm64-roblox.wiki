@@ -69,7 +69,7 @@ Interaction.InteractNAME(Mario, object)
 ## First thing first
 
 In order to understand how to use this module, you'll need:
-- At-most basic understanding of programming languages, most importantly Luau (and maybe C? Find out next time!)
+- At-most basic understanding of programming languages, most importantly [Luau](https://luau.org/) (and maybe C? Find out next time!)
   - If you're just getting started, see the [scripting documentation](https://create.roblox.com/docs/scripting), or browse the internet for guides. Don't dive right into this stuff, you'll end up getting confused.
 - Basic understanding of the SM64 decomp's code and how it works
 - Good self-esteem and confidence about your IQ ![steamhappy](https://github.com/user-attachments/assets/01cb45d0-1497-4f46-b208-950bbc825253)
