@@ -67,6 +67,13 @@ Interaction.InteractNAME(Mario, object)
 # Methods
 
 ## First thing first
+
+In order to understand how to use this module, you'll need:
+- At-most basic understanding of programming languages, most importantly Luau
+- Basic understanding of the SM64 decomp's code and how it works
+- Good self-esteem and confidence about your IQ ![steamhappy](https://github.com/user-attachments/assets/01cb45d0-1497-4f46-b208-950bbc825253)
+
+Scripts that use this module have to follow these conditions, sometimes not explicit:
   - These can only be ran on the Client-side (via **LocalScript** or a **Script with the [RunContext](https://devforum.roblox.com/t/live-script-runcontext/1938784) set to Client**).
   - You need to provide Mario's data table. You can quickly access it via `shared.LocalMario`.
   - On some occasions you may need to use other utilities like Util.ToSM64 for converting units, the Enums dictionary, etc. for these methods. Careful!
