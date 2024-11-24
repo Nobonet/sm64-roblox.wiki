@@ -34,7 +34,7 @@ if (gCameraMovementFlags & CAM_MOVE_C_UP_MODE) {
 I have implemented FFlags that switch over vanilla code <--> custom code, plus other settings. You can find the list in [SM64.Client.FFlags](https://github.com/Nobonet/sm64-roblox/blob/main/client/FFlags.lua).
 
 Includes:
-- Code ported from other SM64-related repositories. I've picked SM64Plus, HackerSM64, Rovertronic's BTCM Hack (technically).
+- Code ported from other SM64-related repositories. I've picked SM64Plus & HackerSM64.
 - Code that does otherwise-better implementations for replacing vanilla solutions, such as using continuous movement instead of quarter steps.
 - Code that is a new thing from vanilla, such as implementing airborne inertia for when Mario leaves moving platforms.
 - etcetera
