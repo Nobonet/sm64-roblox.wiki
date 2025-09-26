@@ -24,12 +24,12 @@ The attribute "FloorSurfaceClass" takes the top-most priority.
 ### `SurfaceClass.DEATH_PLANE`
 - Currently only accessible via FloorSurfaceClass attribute
 - This class checks, if Mario is below (FloorHeight + 2048), then "kill" him.
-- This class must be handled manually by your own choices. If you either have a level warp system, or just setting Mario's health to 0.
+- The behavior for this class has to be handled manually. E.g. with your level warp system implementation, or just setting Mario's health to 0.
 
 ### `SurfaceClass.VERTICAL_WIND`
 - Currently only accessible via FloorSurfaceClass attribute
 - Mario only gets vertical propulsion from under a certain point of the world. `offsetY = m.Position.Y - -1500.0`, `-3000.0 < offsetY and offsetY < 2000.0`
-- This class has a death barrier check, like DEATH_PLANE. (Must be handled manually)
+- This class has a death barrier check, like DEATH_PLANE.
 
 ## Wall surface classes
 The attribute "WallSurfaceClass" takes the top-most priority.
